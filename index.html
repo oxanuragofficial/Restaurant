@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella Vista | Fine Dining Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c62828;
+            --secondary: #1a1a1a;
+            --accent: #ffd54f;
+            --light: #f8f8f8;
+            --dark: #121212;
+            --gray: #333;
+            --whatsapp-green: #25D366;
+            --call-blue: #2196F3;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--light);
+            background-color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--accent);
+            font-size: 28px;
+            margin-left: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            color: var(--light);
+            cursor: pointer;
+        }
+
+        /* Top Contact Bar */
+        .top-contact-bar {
+            background-color: var(--primary);
+            padding: 8px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-bar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 15px;
+        }
+
+        .contact-item i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            padding: 6px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .contact-btn i {
+            margin-right: 6px;
+            font-size: 16px;
+        }
+
+        .whatsapp-btn {
+            background-color: var(--whatsapp-green);
+            color: white;
+        }
+
+        .call-btn {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h2 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            color: #eee;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 17px;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            border-color: white;
+            color: white;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: white;
+            color: var(--dark);
+        }
+
+        /* Floating Action Buttons */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-btn.whatsapp-btn {
+            background-color: var(--whatsapp-green);
+        }
+
+        .floating-btn.call-btn {
+            background-color: var(--call-blue);
+        }
+
+        .floating-btn-tooltip {
+            position: absolute;
+            right: 70px;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .floating-btn:hover .floating-btn-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #1a1a1a;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--gray);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #444;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(198, 40, 40, 0.2);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(198, 40, 40, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .feature-card p {
+            color: #bbb;
+            font-size: 1rem;
+        }
+
+        /* Menu Highlights */
+        .menu-highlights {
+            background-color: var(--dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        .menu-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .menu-content p {
+            color: #bbb;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .order-btn i {
+            margin-right: 8px;
+        }
+
+        .order-btn:hover {
+            background-color: #a31818;
+            transform: translateY(-2px);
+        }
+
+        /* Location Section */
+        .location {
+            background-color: #1a1a1a;
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .location-info {
+            background-color: var(--gray);
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        .location-info h3 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            background-color: rgba(198, 40, 40, 0.2);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            color: white;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .info-text p {
+            color: #bbb;
+            font-size: 1rem;
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .footer-column p {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #222;
+            color: var(--light);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .opening-hours {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .day {
+            color: #ddd;
+        }
+
+        .time {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h2 {
+                font-size: 3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-bar-container {
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(18, 18, 18, 0.98);
+                flex-direction: column;
+                padding: 20px 0;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 22px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-buttons {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .feature-card, .menu-item, .location-info {
+                padding: 25px 20px;
+            }
+            
+            .contact-btn {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Contact Bar -->
+    <div class="top-contact-bar">
+        <div class="container contact-bar-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span><a href="tel:+11234567890" style="color: white; text-decoration: none;">+1 (123) 456-7890</a></span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Open Today: 11AM - 11PM</span>
+                </div>
+            </div>
+            <div class="contact-actions">
+                <a href="https://wa.me/11234567890?text=Hello%20La%20Bella%20Vista%2C%20I%20would%20like%20to%20make%20a%20reservation" target="_blank" class="contact-btn whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="tel:+11234567890" class="contact-btn call-btn">
+                    <i class="fas fa-phone-alt"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>La Bella Vista</h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#location">Location</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Experience Culinary Excellence</h2>
+            <p>Welcome to La Bella Vista, where Italian tradition meets modern culinary innovation. Enjoy our authentic dishes crafted with passion and the finest ingredients.</p>
+            <div class="cta-buttons">
+                <a href="#menu" class="cta-button">
+                    <i class="fas fa-utensils"></i> View Our Menu
+                </a>
+                <a href="tel:+11234567890" class="cta-button secondary">
+                    <i class="fas fa-phone-alt"></i> Reserve a Table
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Restaurant Features</h2>
+                <p>Discover what makes La Bella Vista a unique dining experience</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Gourmet Cuisine</h3>
+                    <p>Expertly crafted Italian dishes using the finest ingredients and traditional recipes with a modern twist.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wine-glass-alt"></i>
+                    </div>
+                    <h3>Fine Wine Selection</h3>
+                    <p>Extensive collection of premium wines curated by our sommelier to complement your dining experience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Live Music Nights</h3>
+                    <p>Enjoy live jazz and classical performances every Friday and Saturday evening in our elegant dining room.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Garden Terrace</h3>
+                    <p>Beautiful outdoor seating with panoramic city views, perfect for romantic dinners and special occasions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Expert Service</h3>
+                    <p>Our professional waitstaff provides attentive, knowledgeable service to ensure a memorable dining experience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Enjoy our gourmet dishes at home with our quick and reliable delivery service across the city.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" class="menu-highlights">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu Highlights</h2>
+                <p>Signature dishes that define our culinary philosophy</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=1465&q=80" alt="Truffle Pasta" class="menu-img">
+                    <div class="menu-content">
+                        <h3>Truffle Infused Pasta</h3>
+                        <p>Handmade fettuccine with black truffle, parmesan cream, and wild mushrooms.</p>
+                        <div class="price">$28.99</div>
+                        <a href="https://wa.me/11234567890?text=I%20would%20like%20to%20order%20Truffle%20Infused%20Pasta%20for%20delivery" target="_blank" class="order-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Seafood Platter" class="menu-img">
+                    <div class="menu-content">
+                        <h3>Mediterranean Seafood Platter</h3>
+                        <p>Fresh catch of the day with grilled vegetables, lemon butter sauce, and herbs.</p>
+                        <div class="price">$34.99</div>
+                        <a href="tel:+11234567890" class="order-btn">
+                            <i class="fas fa-phone-alt"></i> Call to Order
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Dessert" class="menu-img">
+                    <div class="menu-content">
+                        <h3>Tiramisu Classico</h3>
+                        <p>Traditional Italian dessert with mascarpone, espresso, and cocoa powder.</p>
+                        <div class="price">$12.99</div>
+                        <a href="https://wa.me/11234567890?text=I%20would%20like%20to%20order%20Tiramisu%20Classico%20for%20delivery" target="_blank" class="order-btn">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Location</h2>
+                <p>Visit us at our beautiful restaurant in the heart of the city</p>
+            </div>
+            
+            <div class="location-container">
+                <div class="location-info">
+                    <h3>Visit Our Restaurant</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Address</h4>
+                            <p>123 Culinary Avenue, Downtown District<br>New York, NY 10001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Phone Number</h4>
+                            <p><a href="tel:+11234567890" style="color: #bbb; text-decoration: none;">+1 (123) 456-7890</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/11234567890" target="_blank" style="color: #bbb; text-decoration: none;">Message us for reservations</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:reservations@labellavista.com" style="color: #bbb; text-decoration: none;">reservations@labellavista.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="opening-hours">
+                        <h4 style="color: white; margin-bottom: 15px;">Opening Hours</h4>
+                        <div class="hours-item">
+                            <span class="day">Monday - Thursday</span>
+                            <span class="time">11:00 AM - 10:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Friday - Saturday</span>
+                            <span class="time">11:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Sunday</span>
+                            <span class="time">12:00 PM - 9:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.177858804427!2d-73.98784428459418!3d40.70556597933205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a315c6bb7cd%3A0x97d6d0f2d8c7f6e!2sDowntown%2C%20New%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1678901234567!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>La Bella Vista</h3>
+                    <p>Experience authentic Italian cuisine in an elegant setting. We combine traditional recipes with modern culinary techniques to create unforgettable dining experiences.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Features</a></li>
+                        <li><a href="#menu"><i class="fas fa-chevron-right"></i> Menu</a></li>
+                        <li><a href="#location"><i class="fas fa-chevron-right"></i> Location</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+11234567890"><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</a></li>
+                        <li><a href="https://wa.me/11234567890" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a></li>
+                        <li><a href="mailto:info@labellavista.com"><i class="fas fa-envelope"></i> info@labellavista.com</a></li>
+                        <li><a href="#location"><i class="fas fa-map-marker-alt"></i> 123 Culinary Avenue, NY</a></li>
+                    </ul>
+                    
+                    <div class="opening-hours">
+                        <h4 style="color: white; margin-bottom: 15px; font-size: 1rem;">Open Daily</h4>
+                        <div class="hours-item">
+                            <span class="day">Lunch</span>
+                            <span class="time">11AM - 3PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span class="day">Dinner</span>
+                            <span class="time">5PM - 11PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 La Bella Vista Restaurant. All Rights Reserved. | Designed for Food Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/11234567890?text=Hello%20La%20Bella%20Vista%2C%20I%20would%20like%20to%20make%20a%20reservation%20or%20order%20food" target="_blank" class="floating-btn whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+            <span class="floating-btn-tooltip">Order via WhatsApp</span>
+        </a>
+        <a href="tel:+11234567890" class="floating-btn call-btn">
+            <i class="fas fa-phone-alt"></i>
+            <span class="floating-btn-tooltip">Call for Reservation</span>
+        </a>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Close mobile menu if open
+                    document.getElementById('nav-menu').classList.remove('show');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(18, 18, 18, 0.98)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.backgroundColor = 'rgba(18, 18, 18, 0.95)';
+                header.style.padding = '15px 0';
+            }
+        });
+
+        // Auto-hide/show floating buttons on scroll
+        let lastScrollTop = 0;
+        const floatingButtons = document.querySelector('.floating-buttons');
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 300) {
+                // Scrolling down
+                floatingButtons.style.transform = 'translateY(100px)';
+                floatingButtons.style.opacity = '0';
+            } else {
+                // Scrolling up
+                floatingButtons.style.transform = 'translateY(0)';
+                floatingButtons.style.opacity = '1';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // WhatsApp order function
+        function orderViaWhatsApp(itemName) {
+            const message = `Hello La Bella Vista, I would like to order ${itemName} for delivery.`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/11234567890?text=${encodedMessage}`, '_blank');
+        }
+
+        // Call function for reservations
+        function callForReservation() {
+            window.location.href = 'tel:+11234567890';
+        }
+
+        // Nav link active state on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // WhatsApp click tracking (for analytics in real implementation)
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.whatsapp-btn') || 
+                e.target.closest('.order-btn') && e.target.closest('.order-btn').href.includes('whatsapp')) {
+                console.log('WhatsApp order button clicked');
+                // In real implementation: track conversion here
+            }
+            
+            if (e.target.closest('.call-btn') || 
+                e.target.closest('.order-btn') && e.target.closest('.order-btn').href.includes('tel:')) {
+                console.log('Call button clicked');
+                // In real implementation: track call conversion here
+            }
+        });
+
+        // Current time display for opening hours
+        function updateTimeStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sunday, 1 = Monday, etc.
+            const hour = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hour + minutes / 100;
+            
+            let isOpen = false;
+            
+            // Check if we're open based on day and time
+            if ((day >= 1 && day <= 3) && (currentTime >= 11.00 && currentTime <= 22.00)) {
+                isOpen = true; // Monday-Thursday 11AM-10PM
+            } else if ((day === 4 || day === 5) && (currentTime >= 11.00 && currentTime <= 23.00)) {
+                isOpen = true; // Friday-Saturday 11AM-11PM
+            } else if (day === 0 && (currentTime >= 12.00 && currentTime <= 21.00)) {
+                isOpen = true; // Sunday 12PM-9PM
+            }
+            
+            // Update status in contact bar
+            const statusElement = document.querySelector('.contact-item:nth-child(2) span');
+            if (statusElement) {
+                const statusText = isOpen ? 
+                    '<span style="color: #4CAF50; font-weight: 600;">● Open Now</span> - Closes at ' + 
+                    (day === 0 ? '9PM' : (day >= 1 && day <= 3 ? '10PM' : '11PM')) : 
+                    '<span style="color: #f44336; font-weight: 600;">● Closed Now</span> - Opens at ' + 
+                    (day === 0 ? '12PM Tomorrow' : '11AM Tomorrow');
+                
+                statusElement.innerHTML = isOpen ? 
+                    `Open Today: 11AM - ${day >= 1 && day <= 3 ? '10PM' : day === 0 ? '9PM' : '11PM'} ${statusText}` :
+                    `Open Today: 11AM - ${day >= 1 && day <= 3 ? '10PM' : day === 0 ? '9PM' : '11PM'} ${statusText}`;
+            }
+        }
+
+        // Initialize time status
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimeStatus();
+            // Update status every minute
+            setInterval(updateTimeStatus, 60000);
+        });
+    </script>
+</body>
+</html>
